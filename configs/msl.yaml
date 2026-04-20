@@ -1,0 +1,56 @@
+dataset:
+  name: MSL
+  data_dir: data/raw/MSL
+  train_file: MSL_train.npy
+  test_file: MSL_test.npy
+  label_file: MSL_test_label.npy
+  series_id: MSL
+  primary_plot_channel: MSL
+
+seed: 42
+device: cpu
+
+windowing:
+  window_size: 60
+  stride: 10
+  pretrain_train_fraction: 0.8
+  downstream_train_fraction: 0.45
+  downstream_val_fraction: 0.20
+
+ssl_model:
+  hidden_channels: 32
+  embedding_dim: 64
+  dropout: 0.10
+
+ssl_training:
+  epochs: 12
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  patience: 4
+  mask_ratio: 0.25
+
+downstream:
+  labeled_fractions:
+    - 0.05
+    - 0.10
+    - 0.20
+  threshold: 0.50
+
+ablation:
+  type: mask_ratio
+  mask_ratios:
+    - 0.10
+    - 0.25
+    - 0.40
+  label_fraction: 0.10
+  epochs: 6
+
+visualization:
+  timeline_fraction: 0.10
+  max_projection_points: 2500
+  reconstruction_feature_index: 0
+
+outputs:
+  base_dir: outputs
+  run_name_prefix: run
